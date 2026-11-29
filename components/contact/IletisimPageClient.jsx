@@ -2,27 +2,28 @@ import Link from "next/link";
 import Image from "next/image";
 import { MapPin, Phone, Mail, Clock, Instagram, ArrowRight } from "lucide-react";
 
-import ContactForm from "@/components/contact/ContactForm";
+// TODO(form-kapali): İletişim formu geçici olarak kapalı. Açmak için bu satırı ve aşağıdaki <ContactForm /> satırını geri aç.
+// import ContactForm from "@/components/contact/ContactForm";
 import { getCompanyContact, sanitizePhone } from "@/lib/utils";
 
 function InfoCard({ icon: Icon, label, value, href, featured }) {
   const inner = (
     <div
-      className={`flex items-start gap-4 rounded-xl bg-white px-5 py-4 transition ${
+      className={`flex items-start gap-5 rounded-2xl bg-white px-7 py-6 transition ${
         featured
           ? "border-2 border-[var(--bordeaux)] shadow-[0_4px_20px_rgba(139,30,40,0.10)]"
           : "border border-[var(--beige)] hover:border-[var(--bordeaux)]/40"
       }`}
     >
       <div
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+        className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full"
         style={{ background: featured ? "var(--bordeaux)" : "#f5eded", color: featured ? "#fff" : "var(--bordeaux)" }}
       >
-        <Icon size={16} />
+        <Icon size={22} />
       </div>
       <div className="min-w-0">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--muted)]">{label}</p>
-        <p className="mt-0.5 text-sm font-medium text-[var(--dark)] leading-snug">{value}</p>
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--muted)]">{label}</p>
+        <p className="mt-1 text-lg font-medium text-[var(--dark)] leading-snug">{value}</p>
       </div>
     </div>
   );
@@ -69,10 +70,10 @@ export default function IletisimPageClient({ company, galleryImages, hasHero = f
 
       {/* ── Main two-column grid ─────────────────────── */}
       <div className="container-shell pb-20">
-        <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+        <div className="mx-auto max-w-3xl">
 
           {/* Left — contact cards + map */}
-          <div className="space-y-3">
+          <div className="space-y-5">
             <InfoCard
               icon={MapPin}
               label="Adres"
@@ -105,7 +106,7 @@ export default function IletisimPageClient({ company, galleryImages, hasHero = f
                   title="Gusto Kartepe Konum"
                   src={company.contact.mapEmbedUrl}
                   width="100%"
-                  height="220"
+                  height="360"
                   style={{ border: 0, display: "block" }}
                   allowFullScreen
                   loading="lazy"
@@ -115,8 +116,8 @@ export default function IletisimPageClient({ company, galleryImages, hasHero = f
             )}
           </div>
 
-          {/* Right — contact form */}
-          <ContactForm />
+          {/* Right — contact form (geçici olarak kapalı) */}
+          {/* <ContactForm /> */}
         </div>
       </div>
 

@@ -1,13 +1,14 @@
-import ReservationForm from "@/components/reservation/ReservationForm";
+// TODO(form-kapali): Rezervasyon formu geçici olarak kapalı. Açmak için bu satırı ve aşağıdaki <ReservationForm /> satırını geri aç.
+// import ReservationForm from "@/components/reservation/ReservationForm";
 import ReservationSidebar from "@/components/reservation/ReservationSidebar";
 
 export default function ReservationPageClient({ company, galleryImage }) {
   return (
     <main className="min-h-screen bg-[var(--cream)] pt-10 pb-20">
       <div className="container-shell">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-12 xl:gap-16 items-start">
+        <div className="mx-auto max-w-3xl">
           <ReservationSidebar company={company} galleryImage={galleryImage} />
-          <ReservationForm />
+          {/* <ReservationForm /> (geçici olarak kapalı) */}
         </div>
       </div>
     </main>

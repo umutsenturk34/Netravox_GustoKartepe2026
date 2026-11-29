@@ -30,22 +30,22 @@ export default function ReservationSidebar({ company, galleryImage }) {
       {/* Başlık */}
       <div>
         <h2
-          className="text-5xl font-bold leading-tight text-[var(--dark)]"
+          className="text-6xl font-bold leading-tight text-center text-[var(--dark)]"
           style={{ fontFamily: 'var(--font-playfair)' }}
         >
           Rezervasyon
         </h2>
-        <p className="mt-3 text-base leading-relaxed text-[var(--muted)] max-w-sm">
+        <p className="mt-4 text-lg leading-relaxed text-center text-[var(--muted)] max-w-xl mx-auto">
           Doğanın içinde özel masanızı ayırtın ve unutulmaz bir gastronomi
           deneyimine hazırlanın.
         </p>
       </div>
       {/* Hızlı iletişim */}
       <div>
-        <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--muted)] mb-3">
+        <p className="text-center text-[10px] font-bold uppercase tracking-widest text-[var(--muted)] mb-3">
           Hızlı İletişim
         </p>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap justify-center gap-3">
           <a
             href={`tel:${sanitizePhone(phone)}`}
             className="inline-flex items-center gap-2 rounded-full border border-[var(--beige)] bg-white px-4 py-2.5 text-sm font-medium text-[var(--dark)] transition hover:border-[var(--bordeaux)] hover:text-[var(--bordeaux)]"
@@ -74,7 +74,7 @@ export default function ReservationSidebar({ company, galleryImage }) {
         </div>
       </div>
       {/* Fotoğraf */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[var(--beige)]">
+      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-[var(--beige)]">
         {galleryImage ? (
           <Image
             src={galleryImage}
@@ -102,22 +102,22 @@ export default function ReservationSidebar({ company, galleryImage }) {
       </div>
 
       {/* Özellikler */}
-      <div className="space-y-3">
+      <div className="space-y-3 flex flex-col items-center">
         {features.map((text) => (
-          <div key={text} className="flex items-start gap-3">
+          <div key={text} className="flex items-center justify-center gap-3">
             <CheckCircle2
               size={18}
               className="mt-0.5 shrink-0"
               style={{ color: 'var(--bordeaux)' }}
             />
-            <p className="text-sm leading-relaxed text-[var(--dark)]">{text}</p>
+            <p className="text-base leading-relaxed text-[var(--dark)]">{text}</p>
           </div>
         ))}
       </div>
 
       {/* Bilgi kutuları */}
-      <div className="rounded-2xl border border-[var(--beige)] bg-white/70 p-5 space-y-4">
-        <div className="flex items-start gap-3">
+      <div className="rounded-2xl border border-[var(--beige)] bg-white/70 p-7 space-y-5 text-center">
+        <div className="flex flex-col items-center gap-2">
           <Clock
             size={16}
             className="mt-0.5 shrink-0"
@@ -138,7 +138,7 @@ export default function ReservationSidebar({ company, galleryImage }) {
 
         <div className="h-px bg-[var(--beige)]" />
 
-        <div className="flex items-start gap-3">
+        <div className="flex flex-col items-center gap-2">
           <MapPin
             size={16}
             className="mt-0.5 shrink-0"
