@@ -22,3 +22,10 @@ yarn-error.log*
 # os
 .DS_Store
 Thumbs.db
+/dist/
+.vinext/
+.cloudflare/
+
+# Cloudflare local environment
+.dev.vars
+.dev.vars.*
