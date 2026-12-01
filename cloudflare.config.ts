@@ -16,6 +16,10 @@ export default defineConfig({
     compatibilityDate: '2026-11-30',
     compatibilityFlags: ['nodejs_compat'],
 
+    // Match the remote (Dashboard) settings so deploy does not report a conflict.
+    workersDev: false,
+    previewUrls: false,
+
     assets: {
       htmlHandling: 'none',
       notFoundHandling: 'none',
