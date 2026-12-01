@@ -36,7 +36,6 @@ export default defineConfig({
       TENANT_SLUG: bindings.secret(),
       NEXT_PUBLIC_SITE_URL: bindings.secret(),
       REVALIDATE_SECRET: bindings.secret(),
-      NEXT_PUBLIC_CDN_HOSTNAME: bindings.secret(),
     },
   }),
 });
