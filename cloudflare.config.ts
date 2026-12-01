@@ -2,7 +2,7 @@ import { bindings, defineConfig, defineWorker } from 'cf/config';
 import { createWorkersResponseStoreSelfContainedConfig } from '@vinext/cloudflare/cache/config';
 
 const cache = await createWorkersResponseStoreSelfContainedConfig({
-  name: 'netravox-gustokartepe2026',
+  worker: 'netravox-gustokartepe2026',
   bucket: 'netravox-gusto-kartepe-2026-response-store-cache-bodies',
 });
 
