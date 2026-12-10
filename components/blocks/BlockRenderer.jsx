@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getLocalizedText } from '@/lib/utils';
 import TestimonialsCarousel from './TestimonialsCarousel';
+import MenuPageClient from '@/components/restaurant/MenuPageClient';
 
 // Relative path (/uploads/...) production'da çalışmaz
 const safeUrl = (url) => url && (url.startsWith('http://') || url.startsWith('https://')) ? url : null;
@@ -581,8 +582,23 @@ function ValuesBlock({ data }) {
   );
 }
 
+// ── Sayfaya eklenmiş menü: panelde ürünün "Ayrıca gösterilsin" sayfası olarak seçilen ürünler ──
+// Veri sayfa kimliğine göre backend'den gelir (page.blocks içinde 'pageMenu' bloğu varsa). Ürün yoksa hiçbir şey çizilmez.
+function PageMenuBlock({ data, categories }) {
+  if (!categories || categories.length === 0) return null;
+  return (
+    <section className="container-shell py-16">
+      <MenuPageClient
+        categories={categories}
+        pageTitle={getLocalizedText(data.title) || null}
+        pageSubtitle={getLocalizedText(data.subtitle) || null}
+      />
+    </section>
+  );
+}
+
 // ── Main renderer ─────────────────────────────────────────────────────────
-export function BlockRenderer({ blocks = [] }) {
+export function BlockRenderer({ blocks = [], pageMenu = [] }) {
   if (!blocks.length) return null;
 
   const sorted = [...blocks].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
@@ -611,6 +627,8 @@ export function BlockRenderer({ blocks = [] }) {
             return <CardsBlock key={i} data={block.data || {}} />;
           case 'values':
             return <ValuesBlock key={i} data={block.data || {}} />;
+          case 'pageMenu':
+            return <PageMenuBlock key={i} data={block.data || {}} categories={pageMenu} />;
           default:
             return null;
         }

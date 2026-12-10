@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { BlockRenderer } from "@/components/blocks/BlockRenderer";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { getPageBySlug } from "@/lib/api";
+import { getPageBySlug, getPageMenu } from "@/lib/api";
 import { buildPageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/siteConfig";
 import { getLocalizedText } from "@/lib/utils";
@@ -29,6 +29,9 @@ export default async function DynamicPage({ params }) {
     ? page.content
     : getLocalizedText(page.content) || "";
   const hasBlocks = Array.isArray(page.blocks) && page.blocks.length > 0;
+  // Ürünleri bu sayfaya eklenmiş menü bloğu varsa, sayfa kimliğine göre backend'den çekilir
+  const hasPageMenu = hasBlocks && page.blocks.some((b) => b.type === "pageMenu");
+  const pageMenu = hasPageMenu ? (await getPageMenu(page._id)) || [] : [];
 
   const breadcrumbs = [
     { name: "Ana Sayfa", url: "/" },
@@ -43,7 +46,7 @@ export default async function DynamicPage({ params }) {
       <main className="bg-[var(--cream)]">
         {hasBlocks ? (
           /* ── Block-based page ── */
-          <BlockRenderer blocks={page.blocks} />
+          <BlockRenderer blocks={page.blocks} pageMenu={pageMenu} />
         ) : (
           /* ── Legacy HTML content page ── */
           <>
