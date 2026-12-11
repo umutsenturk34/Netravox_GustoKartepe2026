@@ -1,9 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { formatCurrency, getLocalizedText, normalizeImage } from "@/lib/utils";
 
 export function slugify(text) {
@@ -105,9 +104,8 @@ function CategoryPreview({ category }) {
   const slug         = slugify(catName);
   const featuredItem = items.find((i) => i.isFeatured);
   const restItems    = items.filter((i) => i !== featuredItem);
-  // Önizlemede featured + en fazla 2 küçük kart
-  const previewItems = restItems.slice(0, 2);
-  const remaining    = items.length - (featuredItem ? 1 : 0) - previewItems.length;
+  // Ürünler doğrudan listelenir (ayrı "tümünü gör" sayfası yok)
+  const previewItems = restItems;
 
   return (
     <section id={`cat-${slug}`} className="scroll-mt-36 py-14 border-t border-[var(--beige)] first:border-t-0">
@@ -129,13 +127,13 @@ function CategoryPreview({ category }) {
       {/* Featured item */}
       {featuredItem && <FeaturedItem item={featuredItem} />}
 
-      {/* Önizleme kartları */}
+      {/* Ürün kartları (tümü) */}
       {previewItems.length > 0 && (
         <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 rounded-2xl border border-[var(--beige)] bg-white overflow-hidden shadow-sm">
           {previewItems.map((item, i) => (
             <div
               key={item._id}
-              className={`px-7 ${i % 2 === 1 ? "lg:border-l border-[var(--beige)]" : ""}`}
+              className={`px-7 ${i % 2 === 1 ? "lg:border-l border-[var(--beige)]" : ""} ${i >= 2 ? "lg:border-t border-[var(--beige)]" : ""}`}
             >
               <CardItem item={item} />
             </div>
@@ -143,19 +141,6 @@ function CategoryPreview({ category }) {
         </div>
       )}
 
-      {/* "Tümünü Gör" linki */}
-      <div className="mt-6 flex justify-center">
-        <Link
-          href={`/restoran/menu/${slug}`}
-          className="inline-flex items-center gap-2 rounded-full border border-[var(--beige)] bg-white px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] transition hover:border-[var(--bordeaux)] hover:text-[var(--bordeaux)]"
-          style={{ color: "var(--dark)" }}
-        >
-          {remaining > 0
-            ? `Tüm ${catName} (${items.length} ürün)`
-            : `${catName} Menüsü`}
-          <ArrowRight size={13} />
-        </Link>
-      </div>
     </section>
   );
 }
